@@ -7,10 +7,11 @@ import "./App.css";
 function App() {
   const ref = useRef();
   const [exporting, setExporting] = useState(false);
+  const [resumeName, setResumeName] = useState("Shivani_Singh");
 
   const download = async () => {
     setExporting(true);
-    await new Promise((r) => setTimeout(r, 100)); // let CSS apply
+    await new Promise((r) => setTimeout(r, 100));
 
     const canvas = await html2canvas(ref.current, {
       scale: 2,
@@ -21,7 +22,7 @@ function App() {
     const img = canvas.toDataURL("image/png");
     const pdf = new jsPDF("p", "mm", "a4");
     pdf.addImage(img, "PNG", 0, 0, 210, 297);
-    pdf.save("AmazonQ-Resume.pdf");
+    pdf.save(`${resumeName.trim().replace(/\s+/g, "_")}-Resume.pdf`);
 
     setExporting(false);
   };
@@ -31,7 +32,7 @@ function App() {
       {/* Toolbar */}
       <div style={{ maxWidth: "794px", margin: "0 auto 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: "18px", color: "#111827" }}>📄 Resume Editor</h2>
+          <h2 style={{ margin: 0, fontSize: "18px", color: "#111827" }}>📄 {resumeName} – Resume</h2>
           <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#6b7280" }}>
             ✏️ Click any text to edit &nbsp;|&nbsp; + Add to add rows &nbsp;|&nbsp; × to remove
           </p>
@@ -51,7 +52,7 @@ function App() {
         style={{ maxWidth: "794px", margin: "0 auto", boxShadow: "0 8px 32px rgba(0,0,0,0.18)", borderRadius: "4px", overflow: "hidden" }}
       >
         <div ref={ref}>
-          <ResumePDF />
+          <ResumePDF onNameChange={setResumeName} />
         </div>
       </div>
     </div>

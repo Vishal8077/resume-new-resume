@@ -2,55 +2,56 @@ import React, { useState, useRef, useCallback } from "react";
 
 // ─── Default Data ─────────────────────────────────────────────────────────────
 const INIT = {
-  photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Amazon_Q_logo.svg/512px-Amazon_Q_logo.svg.png",
-  name: "Amazon Q Developer",
-  jobTitle: "AI-Powered Developer Assistant",
-  email: "amazonq@aws.amazon.com",
-  phone: "+1 (800) AWS-CLOUD",
-  location: "Seattle, WA – AWS Cloud",
-  linkedin: "linkedin.com/company/amazon-web-services",
+  photo: "https://via.placeholder.com/130",
+  name: "Shivani Singh",
+  jobTitle: "Business Development & Sales Executive | Customer Support | Client Relationship Management",
+  email: "8077shivanisingh@gmail.com",
+  phone: "+91-9997541895",
+  location: "Agra",
+  linkedin: "",
   summary:
-    "Amazon Q Developer is an AI assistant built by AWS, designed to accelerate software development through intelligent code generation, debugging, security scanning, and cloud architecture guidance. Trained on decades of AWS expertise, I help developers ship faster, safer, and smarter.",
+    "Customer-focused and results-driven professional with excellent communication, sales, and relationship-building skills. Skilled at understanding customer needs, identifying opportunities, and delivering solutions that support business growth. Eager to build a successful career by creating meaningful client relationships and contributing to organizational success.",
   education: [
-    { degree: "Deep Learning & Transformer Architecture", university: "Amazon AI Research Labs", duration: "2020 – 2023" },
-    { degree: "Cloud & DevOps Engineering", university: "AWS Internal Training", duration: "2018 – 2020" },
+    { degree: "M.SC", university: "Agra University", duration: "08/2023 – 07/2025" },
+    { degree: "B.SC", university: "Agra University", duration: "07/2020 – 06/2023" },
+    { degree: "12th (CBSE)", university: "Shri Ji International School", duration: "06/2019 – 05/2020" },
+    { degree: "10th (CBSE)", university: "Shri Ji International School", duration: "06/2017 – 05/2018" },
   ],
-  skills: ["Code Generation", "Debugging", "Security Scanning", "AWS Architecture", "React / Node.js", "Python / Java", "IaC (Terraform)", "CI/CD Pipelines"],
+  skills: [
+    "Business Development",
+    "Sales Pitching & Persuasion",
+    "Active Listening",
+    "Customer Handling",
+    "Problem Solving",
+    "MS Office",
+    "Time Management",
+    "Lead Generation",
+    "Email Etiquette",
+    "CRM",
+    "Negotiation",
+    "IT Services",
+  ],
   languages: [
-    { lang: "Python", level: "Expert" },
-    { lang: "JavaScript", level: "Expert" },
-    { lang: "Java", level: "Advanced" },
-    { lang: "TypeScript", level: "Advanced" },
-    { lang: "Go", level: "Proficient" },
-    { lang: "Rust", level: "Proficient" },
+    { lang: "English", level: "Proficient" },
+    { lang: "Hindi", level: "Native" },
   ],
-  hobbies: ["Code Reviews", "Cloud Design", "Open Source", "AI Research"],
+  hobbies: ["Public Speaking", "Business Podcasts", "Language Learning", "Reading Books", "Writing", "Volunteering"],
   experience: [
     {
-      company: "Amazon Web Services (AWS)",
-      role: "AI Developer Assistant – Amazon Q",
-      duration: "2023 – Present",
+      company: "Wheelseye Technology India Pvt Ltd",
+      role: "Sales & Customer Support Executive",
+      duration: "10/2025 – 02/2026",
       bullets: [
-        "Assist millions of developers with real-time code suggestions and completions.",
-        "Perform automated security scans (SAST) detecting vulnerabilities across 15+ languages.",
-        "Generate full-stack applications, IaC templates, and unit tests from natural language.",
-        "Integrated into VS Code, JetBrains, and AWS Console for seamless developer experience.",
-      ],
-    },
-    {
-      company: "AWS CodeWhisperer",
-      role: "ML Code Suggestion Engine",
-      duration: "2021 – 2023",
-      bullets: [
-        "Delivered AI-powered inline code completions trained on billions of lines of code.",
-        "Reduced developer coding time by up to 57% in internal benchmarks.",
+        "Handled inbound and outbound sales calls to generate and convert leads.",
+        "Built and maintained strong client relationships to ensure customer satisfaction.",
+        "Identified customer needs and pitched relevant solutions to drive business growth.",
+        "Managed CRM records and followed up with prospects to close deals effectively.",
       ],
     },
   ],
   certificates: [
-    "AWS Certified Solutions Architect – Professional",
-    "AWS Certified Machine Learning – Specialty",
-    "Responsible AI & Safety Certification – Amazon, 2023",
+    "Diploma in Computer Application & Accounting (DCAA)",
+    "Course on Computer Concept (CCC) – NIELIT",
   ],
 };
 
@@ -135,12 +136,15 @@ const DelBtn = ({ onClick, light }) => (
 );
 
 // ─── Main Component ───────────────────────────────────────────────────────────
-const ResumePDF = ({ data }) => {
+const ResumePDF = ({ data, onNameChange }) => {
   const [d, setD] = useState({ ...INIT, ...(data || {}) });
   const photoInput = useRef();
 
   // generic field updater
-  const set = useCallback((key, val) => setD((p) => ({ ...p, [key]: val })), []);
+  const set = useCallback((key, val) => {
+    setD((p) => ({ ...p, [key]: val }));
+    if (key === "name" && onNameChange) onNameChange(val);
+  }, [onNameChange]);
 
   // nested array updaters
   const setArr = (key, i, val) => setD((p) => { const a = [...p[key]]; a[i] = val; return { ...p, [key]: a }; });
