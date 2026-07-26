@@ -1,38 +1,27 @@
-.App {
-  text-align: center;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
-.App-logo {
-  height: 40vmin;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #e5e7eb; }
+
+/* Hide all edit controls when exporting to PDF */
+.exporting button,
+.exporting [data-placeholder] {
   pointer-events: none;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.exporting button {
+  display: none !important;
+}
+.exporting [contenteditable]:focus {
+  background: transparent !important;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Subtle hover hint on editable fields */
+[contenteditable]:hover {
+  background: rgba(88, 180, 174, 0.1);
+  border-radius: 3px;
 }
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+[contenteditable]:empty:before {
+  content: attr(data-placeholder);
+  opacity: 0.4;
+  font-style: italic;
 }
